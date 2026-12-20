@@ -89,7 +89,5 @@ proc finish {} {
     exec nam out.nam &
     exit 0
 }
-$ns at $val(stop) "$ns nam-end-wireless $val(stop)"
 $ns at $val(stop) "finish"
-$ns at $val(stop) "puts \"done\" ; $ns halt"
 $ns run
