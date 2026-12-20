@@ -1,0 +1,30 @@
+# 1. Install required tools
+sudo apt update
+sudo apt install ns2 nam gnuplot
+
+# 2. Run the NS-2 simulation
+ns pr7.tcl
+
+# 3. Open the network animation
+nam 5.nam
+
+# 4. Plot TCP congestion windows
+gnuplot -persist -e '
+set title "TCP Congestion Window";
+set xlabel "Time (seconds)";
+set ylabel "Congestion Window (packets)";
+set grid;
+plot "WinFile0" using 1:2 with lines title "TCP Flow 0", \
+     "WinFile1" using 1:2 with lines title "TCP Flow 1"
+'
+
+# 5. Plot graphs but using xgraph
+xgraph WinFile0 WinFile1
+
+
+    |
+    |
+    |
+   \ /
+    V
+> Note: No xgraph package available in latest versions of ubuntu. So I used gnuplot. Use xgraph as default if you can
