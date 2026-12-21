@@ -22,19 +22,6 @@ for {set i 0} {$i < 6} {incr i} {
     set n($i) [$ns node]
 }
 
-$n(0) label "Source0"
-$n(1) label "Source1"
-$n(2) label "R1"
-$n(3) label "R2"
-$n(4) label "Dest0"
-$n(5) label "Dest1"
-
-# Colors
-$ns color 1 red
-$ns color 2 green
-$ns color 3 blue
-$ns color 4 orange
-
 # LANs and router connection
 $ns newLan "$n(0) $n(1) $n(2)" 0.5Mb 40ms LL Queue/DropTail MAC/802_3 Channel
 $ns duplex-link $n(2) $n(3) 10Mb 100ms DropTail
